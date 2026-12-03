@@ -11,6 +11,7 @@ Rode um bot ou vários no mesmo processo, com ou sem banco de dados: tudo pelo `
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
 ![discord.js](https://img.shields.io/badge/discord.js-v14-5865F2?style=for-the-badge&logo=discord&logoColor=white)
 ![MongoDB](https://img.shields.io/badge/MongoDB-opcional-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/licença-MIT-F7DF1E?style=for-the-badge)](LICENSE)
 
 <br />
 
@@ -329,6 +330,12 @@ Contribuições são bem-vindas! Antes de abrir um PR:
 ```bash
 npm test && npm run lint
 ```
+
+<br />
+
+## 📄 Licença
+
+Distribuído sob a licença **MIT**. Veja [`LICENSE`](LICENSE) para mais detalhes.
 
 <br />
 

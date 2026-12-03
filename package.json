@@ -4,6 +4,7 @@
   "description": "Base de bot para Discord em TypeScript, com suporte a múltiplas instâncias e MongoDB opcional.",
   "main": "dist/index.js",
   "author": "vytu",
+  "license": "MIT",
   "engines": {
     "node": ">=22.12"
   },

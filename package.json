@@ -1,0 +1,37 @@
+{
+  "name": "discord-bot-base",
+  "version": "1.0.0",
+  "description": "Base de bot para Discord em TypeScript, com suporte a múltiplas instâncias e MongoDB opcional.",
+  "main": "dist/index.js",
+  "author": "vytu",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "tsx watch --clear-screen=false --no-deprecation src/index.ts",
+    "build": "tsc && tsc-alias",
+    "clean:dist": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
+    "start": "node dist/index.js",
+    "typecheck": "tsc -p tests/tsconfig.json",
+    "test": "tsc -p tests/tsconfig.json && tsx --test \"tests/**/*.test.ts\"",
+    "lint": "eslint src --ext .ts",
+    "lint:fix": "eslint src --ext .ts --fix"
+  },
+  "dependencies": {
+    "consola": "^3.4.2",
+    "discord.js": "^14.28.1",
+    "mongoose": "^8.24.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.5",
+    "@typescript-eslint/eslint-plugin": "^6.21.0",
+    "@typescript-eslint/parser": "^6.21.0",
+    "eslint": "^8.57.1",
+    "tsc-alias": "^1.9.10",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
+  }
+}

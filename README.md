@@ -2,106 +2,106 @@
 
 # 🤖 Discord Bot Base
 
-**Uma base limpa, tipada e pronta para crescer para bots de Discord.**
-Rode um bot ou vários no mesmo processo, com ou sem banco de dados: tudo pelo `.env`.
+**A clean, typed, ready-to-grow foundation for Discord bots.**
+Run one bot or many in the same process, with or without a database: all from your `.env`.
 
 <br />
 
 ![Node.js](https://img.shields.io/badge/Node.js-22.12+-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
 ![discord.js](https://img.shields.io/badge/discord.js-v14-5865F2?style=for-the-badge&logo=discord&logoColor=white)
-![MongoDB](https://img.shields.io/badge/MongoDB-opcional-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
-[![License: MIT](https://img.shields.io/badge/licença-MIT-F7DF1E?style=for-the-badge)](LICENSE)
+![MongoDB](https://img.shields.io/badge/MongoDB-optional-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/license-MIT-F7DF1E?style=for-the-badge)](LICENSE)
 
 <br />
 
-[**Começando**](#-começando) ·
-[**Configuração**](#%EF%B8%8F-configuração) ·
-[**Instâncias**](#-instâncias) ·
-[**Banco de dados**](#%EF%B8%8F-banco-de-dados) ·
-[**Criando comandos**](#-criando-comandos) ·
-[**Criando eventos**](#-criando-eventos)
+[**Getting started**](#-getting-started) ·
+[**Configuration**](#%EF%B8%8F-configuration) ·
+[**Instances**](#-instances) ·
+[**Database**](#%EF%B8%8F-database) ·
+[**Commands**](#-creating-commands) ·
+[**Events**](#-creating-events)
 
 </div>
 
 <br />
 
-## ✨ Recursos
+## ✨ Features
 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <h3>🧩 Uma ou várias instâncias</h3>
-      Um <code>DISCORD_TOKEN</code> no <code>.env</code> e pronto. Precisa de mais bots? Um arquivo por bot em <code>src/instances</code>, todos no mesmo processo.
+      <h3>🧩 One or many instances</h3>
+      Put a <code>DISCORD_TOKEN</code> in <code>.env</code> and you're done. Need more bots? One file per bot in <code>src/instances</code>, all in the same process.
     </td>
     <td width="50%" valign="top">
-      <h3>🗄️ MongoDB opcional</h3>
-      Sem <code>MONGODB_URI</code>, o bot roda sem banco. Com ela, conecta via Mongoose e aplica as migrations pendentes.
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <h3>📂 Carregamento automático</h3>
-      Comandos e eventos são lidos das pastas, em qualquer nível de subpasta. Basta criar o arquivo.
-    </td>
-    <td width="50%" valign="top">
-      <h3>⚡ Registro inteligente</h3>
-      Os slash commands só são enviados ao Discord quando algo mudou, sem chamadas à toa a cada boot.
+      <h3>🗄️ Optional MongoDB</h3>
+      Without <code>MONGODB_URI</code>, the bot runs with no database. With it, it connects through Mongoose and applies pending migrations.
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <h3>⏱️ Cooldown por comando</h3>
-      Defina <code>cooldown: 5</code> e o limite por usuário já funciona, com resposta automática.
+      <h3>📂 Automatic loading</h3>
+      Commands and events are read from their folders, at any nesting level. Just create the file.
     </td>
     <td width="50%" valign="top">
-      <h3>🛡️ Tipagem de ponta a ponta</h3>
-      Eventos tipados pelo nome (<code>Event&lt;Events.X&gt;</code>) e comandos com <code>satisfies Command</code>: autocomplete em tudo.
+      <h3>⚡ Smart registration</h3>
+      Slash commands are only sent to Discord when something changed, so there are no wasted calls on every boot.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>⏱️ Per-command cooldown</h3>
+      Set <code>cooldown: 5</code> and per-user rate limiting just works, with an automatic reply.
+    </td>
+    <td width="50%" valign="top">
+      <h3>🛡️ End-to-end typing</h3>
+      Events typed by name (<code>Event&lt;Events.X&gt;</code>) and commands with <code>satisfies Command</code>: autocomplete everywhere.
     </td>
   </tr>
 </table>
 
 <br />
 
-## 🚀 Começando
+## 🚀 Getting started
 
 > [!NOTE]
-> Você precisa do **Node.js 22.12+** e de um bot criado no [Discord Developer Portal](https://discord.com/developers/applications).
+> You need **Node.js 22.12+** and a bot created in the [Discord Developer Portal](https://discord.com/developers/applications).
 
-**1. Instale as dependências**
+**1. Install the dependencies**
 
 ```bash
 npm install
 ```
 
-**2. Crie o `.env` e coloque o token do bot**
+**2. Create the `.env` and add your bot token**
 
 ```bash
 cp .env.example .env
 ```
 
 ```env
-DISCORD_TOKEN=seu-token-aqui
+DISCORD_TOKEN=your-token-here
 ```
 
-**3. Rode**
+**3. Run it**
 
 ```bash
 npm run dev
 ```
 
-Se tudo deu certo, você verá algo assim:
+If everything went well, you'll see something like this:
 
 ```text
 ℹ Banco de dados desativado (MONGODB_URI não definido).
 ℹ Iniciando 1 instância(s)...
-✔ [bot] Online como MeuBot#1234 | Comandos: 1 | Eventos: 2
+✔ [bot] Online como MyBot#1234 | Comandos: 1 | Eventos: 2
 ```
 
-Agora use `/ping` em qualquer servidor onde o bot esteja. 🏓
+Now use `/ping` in any server the bot is in. 🏓
 
 <details>
-<summary><b>🏭 Rodando em produção</b></summary>
+<summary><b>🏭 Running in production</b></summary>
 <br />
 
 ```bash
@@ -109,91 +109,91 @@ npm run build
 npm start
 ```
 
-O código compilado vai para `dist/`. O processo encerra de forma limpa com `SIGINT`/`SIGTERM`, desconectando os bots e o banco.
+The compiled code goes to `dist/`. The process shuts down cleanly on `SIGINT`/`SIGTERM`, disconnecting the bots and the database.
 
 </details>
 
 <br />
 
-## ⚙️ Configuração
+## ⚙️ Configuration
 
-Toda a configuração fica no `.env`:
+All configuration lives in `.env`:
 
-| Variável          | Padrão        | Descrição                                                                          |
-| :---------------- | :------------ | :--------------------------------------------------------------------------------- |
-| `DISCORD_TOKEN`   | —             | Token do bot. Quando definido, roda **uma instância** e ignora `src/instances`.   |
-| `BOT_STATUS`      | —             | Status exibido pelo bot (modo instância única).                                    |
-| `INSTANCES_PATH`  | `src/instances` | Pasta alternativa para os arquivos de instância.                                 |
-| `MONGODB_URI`     | —             | URI do MongoDB. Sem ela, o bot roda **sem banco**.                                 |
-| `MONGODB_DB_NAME` | `discord-bot` | Nome do banco.                                                                     |
+| Variable          | Default         | Description                                                                         |
+| :---------------- | :-------------- | :---------------------------------------------------------------------------------- |
+| `DISCORD_TOKEN`   | —               | Bot token. When set, runs **a single instance** and ignores `src/instances`.        |
+| `BOT_STATUS`      | —               | Status shown by the bot (single-instance mode).                                     |
+| `INSTANCES_PATH`  | `src/instances` | Alternative folder for instance files.                                              |
+| `MONGODB_URI`     | —               | MongoDB URI. Without it, the bot runs **without a database**.                       |
+| `MONGODB_DB_NAME` | `discord-bot`   | Database name.                                                                      |
 
 > [!IMPORTANT]
-> É preciso definir `DISCORD_TOKEN` **ou** criar ao menos um arquivo de instância. Sem nenhum dos dois, o bot avisa e encerra.
+> You must set `DISCORD_TOKEN` **or** create at least one instance file. With neither, the bot warns you and exits.
 
 <br />
 
-## 🧩 Instâncias
+## 🧩 Instances
 
-O modo é escolhido sozinho na inicialização:
+The mode is picked automatically at startup:
 
 ```mermaid
 flowchart TD
-    A([npm start]) --> B{DISCORD_TOKEN<br/>no .env?}
-    B -- sim --> C[🤖 Uma instância<br/>usando o token do .env]
-    B -- não --> D[📂 Lê src/instances]
-    D --> E[🤖 Um bot por arquivo]
-    C --> F{MONGODB_URI<br/>no .env?}
+    A([npm start]) --> B{DISCORD_TOKEN<br/>in .env?}
+    B -- yes --> C[🤖 One instance<br/>using the .env token]
+    B -- no --> D[📂 Reads src/instances]
+    D --> E[🤖 One bot per file]
+    C --> F{MONGODB_URI<br/>in .env?}
     E --> F
-    F -- sim --> G[🗄️ Conecta e roda migrations]
-    F -- não --> H[🚫 Segue sem banco]
-    G --> I([✅ Login no Discord])
+    F -- yes --> G[🗄️ Connects and runs migrations]
+    F -- no --> H[🚫 Continues without a database]
+    G --> I([✅ Logs in to Discord])
     H --> I
 ```
 
-### Instância única
+### Single instance
 
-Preencha `DISCORD_TOKEN` no `.env`. Só isso.
+Fill in `DISCORD_TOKEN` in `.env`. That's it.
 
-### Múltiplas instâncias
+### Multiple instances
 
-Deixe `DISCORD_TOKEN` **vazio** e crie um arquivo por bot em `src/instances/`, usando o [`_example.ts`](src/instances/_example.ts) como modelo:
+Leave `DISCORD_TOKEN` **empty** and create one file per bot in `src/instances/`, using [`_example.ts`](src/instances/_example.ts) as a template:
 
 ```ts
-// src/instances/meu-bot.ts
+// src/instances/my-bot.ts
 import type { InstanceConfig } from "@/core/types/instance";
 
 export default {
-  token: process.env.MEU_BOT_TOKEN ?? "",
+  token: process.env.MY_BOT_TOKEN ?? "",
   status: "Online",
   disabled: false,
 } satisfies InstanceConfig;
 ```
 
-| Regra                                   | Efeito                                         |
-| :-------------------------------------- | :--------------------------------------------- |
-| Nome do arquivo                         | Vira o id da instância nos logs (`[meu-bot]`). |
-| Arquivo começa com `_`                  | É ignorado (como o `_example.ts`).             |
-| `disabled: true`                        | A instância é pulada.                          |
+| Rule                       | Effect                                          |
+| :------------------------- | :---------------------------------------------- |
+| File name                  | Becomes the instance id in the logs (`[my-bot]`). |
+| File starts with `_`       | It's ignored (like `_example.ts`).              |
+| `disabled: true`           | The instance is skipped.                        |
 
 > [!TIP]
-> Os arquivos dessa pasta (exceto o exemplo) já estão no `.gitignore`. Mesmo assim, prefira ler o token de uma variável de ambiente, como no exemplo acima.
+> Files in this folder (except the example) are already in `.gitignore`. Still, prefer reading the token from an environment variable, as in the example above.
 
 <br />
 
-## 🗄️ Banco de dados
+## 🗄️ Database
 
-O banco é **totalmente opcional**. Ele liga quando existe `MONGODB_URI` no `.env`:
+The database is **fully optional**. It turns on when `MONGODB_URI` is in `.env`:
 
 ```env
-MONGODB_URI=mongodb+srv://usuario:senha@cluster.mongodb.net
-MONGODB_DB_NAME=meu-bot
+MONGODB_URI=mongodb+srv://user:password@cluster.mongodb.net
+MONGODB_DB_NAME=my-bot
 ```
 
-- **Models** ficam em [`src/database/models`](src/database/models). Há um `guild` de exemplo.
-- **Migrations** ficam em [`src/database/migrations`](src/database/migrations). Cada uma roda uma única vez e fica registrada no banco.
+- **Models** live in [`src/database/models`](src/database/models). There's an example `guild` model.
+- **Migrations** live in [`src/database/migrations`](src/database/migrations). Each one runs only once and is recorded in the database.
 
 <details>
-<summary><b>📝 Exemplo de migration</b></summary>
+<summary><b>📝 Migration example</b></summary>
 <br />
 
 ```ts
@@ -213,50 +213,50 @@ const migrations: Migration[] = [
 </details>
 
 > [!WARNING]
-> Com o banco desligado, qualquer uso de model falha **na hora**, com erro claro, em vez de ficar travado esperando uma conexão que nunca vem.
+> With the database off, any use of a model fails **immediately** with a clear error, instead of hanging while it waits for a connection that never comes.
 
 <br />
 
-## 💬 Criando comandos
+## 💬 Creating commands
 
-Crie um arquivo em qualquer lugar dentro de `src/commands/`. Ele é carregado e registrado sozinho.
+Create a file anywhere inside `src/commands/`. It's loaded and registered automatically.
 
 ```ts
-// src/commands/general/ola.ts
+// src/commands/general/hello.ts
 import type { Command } from "@/core/types/command";
 
 export default {
-  name: "ola",
-  description: "Diz olá",
+  name: "hello",
+  description: "Says hello",
   cooldown: 5,
   execute: async (client, interaction) => {
-    await interaction.reply(`Olá, ${interaction.user}! 👋`);
+    await interaction.reply(`Hello, ${interaction.user}! 👋`);
   },
 } satisfies Command;
 ```
 
 <details>
-<summary><b>🔧 Todas as opções de um comando</b></summary>
+<summary><b>🔧 All command options</b></summary>
 <br />
 
-| Campo                      | Tipo                              | Descrição                                          |
-| :------------------------- | :-------------------------------- | :------------------------------------------------- |
-| `name`                     | `string`                          | Nome do slash command.                             |
-| `description`              | `string`                          | Descrição exibida no Discord.                      |
-| `options`                  | `ApplicationCommandOptionData[]`  | Argumentos do comando.                             |
-| `defaultMemberPermissions` | `PermissionResolvable`            | Permissões necessárias para ver e usar o comando.  |
-| `cooldown`                 | `number`                          | Tempo de espera entre usos, em segundos.           |
-| `execute`                  | `(client, interaction) => Promise<void>` | O que o comando faz.                        |
+| Field                      | Type                                     | Description                                     |
+| :------------------------- | :--------------------------------------- | :---------------------------------------------- |
+| `name`                     | `string`                                 | Slash command name.                             |
+| `description`              | `string`                                 | Description shown in Discord.                   |
+| `options`                  | `ApplicationCommandOptionData[]`         | Command arguments.                              |
+| `defaultMemberPermissions` | `PermissionResolvable`                   | Permissions required to see and use the command. |
+| `cooldown`                 | `number`                                 | Wait time between uses, in seconds.             |
+| `execute`                  | `(client, interaction) => Promise<void>` | What the command does.                          |
 
-Erros dentro de `execute` são capturados e logados, e o usuário recebe uma mensagem amigável.
+Errors thrown inside `execute` are caught and logged, and the user gets a friendly message.
 
 </details>
 
 <br />
 
-## 🎧 Criando eventos
+## 🎧 Creating events
 
-Crie um arquivo em `src/events/`. Os parâmetros são tipados a partir do nome do evento:
+Create a file in `src/events/`. Parameters are typed from the event name:
 
 ```ts
 // src/events/guild/memberAdd.ts
@@ -266,27 +266,27 @@ import type { Event } from "@/core/types/event";
 export default {
   name: Events.GuildMemberAdd,
   execute: async (client, member) => {
-    // member já é tipado como GuildMember ✨
+    // member is already typed as GuildMember ✨
   },
 } satisfies Event<Events.GuildMemberAdd>;
 ```
 
 > [!NOTE]
-> Eventos que dependem de intents privilegiadas (como `GuildMembers`) exigem adicionar o intent em [`src/core/classes/Instance.ts`](src/core/classes/Instance.ts) **e** ativá-lo no Developer Portal.
+> Events that rely on privileged intents (such as `GuildMembers`) require adding the intent in [`src/core/classes/Instance.ts`](src/core/classes/Instance.ts) **and** enabling it in the Developer Portal.
 
 <details>
-<summary><b>🧭 Rotas para botões e menus</b></summary>
+<summary><b>🧭 Routes for buttons and menus</b></summary>
 <br />
 
-Para interações de componentes, adicione `routes` ao `execute`. O handler só será chamado quando o `customId` começar com uma dessas rotas (antes do `:`):
+For component interactions, add `routes` to `execute`. The handler is only called when the `customId` starts with one of these routes (before the `:`):
 
 ```ts
 const execute: Event<Events.InteractionCreate>["execute"] = async (client, interaction) => {
   if (!interaction.isButton()) return;
-  const [, id] = interaction.customId.split(":"); // "confirmar:123" → "123"
+  const [, id] = interaction.customId.split(":"); // "confirm:123" → "123"
   // ...
 };
-execute.routes = ["confirmar"];
+execute.routes = ["confirm"];
 
 export default { name: Events.InteractionCreate, execute } satisfies Event<Events.InteractionCreate>;
 ```
@@ -295,37 +295,37 @@ export default { name: Events.InteractionCreate, execute } satisfies Event<Event
 
 <br />
 
-## 📁 Estrutura
+## 📁 Structure
 
 ```text
 src/
-├── 💬 commands/       Slash commands (um arquivo por comando)
-├── 🎧 events/         Eventos do client (um arquivo por handler)
-├── 🧩 instances/      Configuração das instâncias (modo múltiplo)
-├── 🗄️ database/       Conexão, models e migrations
-├── ⚙️ core/           Client, Handler, Instance e carregador de config
+├── 💬 commands/       Slash commands (one file per command)
+├── 🎧 events/         Client events (one file per handler)
+├── 🧩 instances/      Instance configuration (multi-instance mode)
+├── 🗄️ database/       Connection, models and migrations
+├── ⚙️ core/           Client, Handler, Instance and config loader
 ├── 🛠️ utils/          Logger
-└── 🚪 index.ts        Ponto de entrada
+└── 🚪 index.ts        Entry point
 ```
 
 <br />
 
 ## 📜 Scripts
 
-| Comando             | O que faz                          |
-| :------------------ | :--------------------------------- |
-| `npm run dev`       | Roda com hot reload (tsx)          |
-| `npm run build`     | Compila para `dist/`               |
-| `npm start`         | Roda a versão compilada            |
-| `npm test`          | Typecheck + testes                 |
-| `npm run lint`      | Verifica o código com ESLint       |
-| `npm run lint:fix`  | Corrige o que dá automaticamente   |
+| Command            | What it does                     |
+| :----------------- | :------------------------------- |
+| `npm run dev`      | Runs with hot reload (tsx)       |
+| `npm run build`    | Compiles to `dist/`              |
+| `npm start`        | Runs the compiled build          |
+| `npm test`         | Typecheck + tests                |
+| `npm run lint`     | Checks the code with ESLint      |
+| `npm run lint:fix` | Fixes what it can automatically  |
 
 <br />
 
-## 🤝 Contribuindo
+## 🤝 Contributing
 
-Contribuições são bem-vindas! Antes de abrir um PR:
+Contributions are welcome! Before opening a PR:
 
 ```bash
 npm test && npm run lint
@@ -333,14 +333,14 @@ npm test && npm run lint
 
 <br />
 
-## 📄 Licença
+## 📄 License
 
-Distribuído sob a licença **MIT**. Veja [`LICENSE`](LICENSE) para mais detalhes.
+Distributed under the **MIT** license. See [`LICENSE`](LICENSE) for details.
 
 <br />
 
 <div align="center">
 
-Feito com 💜 e TypeScript
+Made with 💜 and TypeScript
 
 </div>

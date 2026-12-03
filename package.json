@@ -1,7 +1,7 @@
 {
   "name": "discord-bot-base",
   "version": "1.0.0",
-  "description": "Base de bot para Discord em TypeScript, com suporte a múltiplas instâncias e MongoDB opcional.",
+  "description": "Discord bot foundation in TypeScript, with multi-instance support and optional MongoDB.",
   "main": "dist/index.js",
   "author": "vytu",
   "license": "MIT",
